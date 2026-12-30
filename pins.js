@@ -13,7 +13,7 @@ const PINS = [
   {"name":"Harbor containers","x":86.8,"y":66.8,"photo":"images/photo11.png"},
   {"name":"Harbor office","x":85.4,"y":63,"photo":"images/photo12.png"},
   {"name":"Harbor warehouse (3x)","x":89.7,"y":59.5,"photo":"images/photo13.png"},
-  {"name":"Dragon Aerodynamics","x":90.9,"y":42.6,"photo":"images/photo14.png"},
-  {"name":"Rawrena (3x)","x":67.5,"y":41.7,"photo":"images/photo15.png"},
+  {"name":"Dragon hangar","x":90.9,"y":42.6,"photo":"images/photo14.png"},
+  {"name":"RAWrena (3x)","x":67.5,"y":41.7,"photo":"images/photo15.png"},
   {"name":"Suburban construction site","x":70.8,"y":28.8,"photo":"images/photo16.png"},
 ];
