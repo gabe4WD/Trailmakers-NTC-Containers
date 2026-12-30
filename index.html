@@ -6,9 +6,10 @@
 <title>NTC Containers</title>
 <link href="https://fonts.googleapis.com/css2?family=Aldrich&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#eef0e8; --ink:#22282e; --card:#fff; --pin:#a3263a; color-scheme: light dark; --tmblue: #0B3661; --tmyellow:#E7B52A; --tmwhite:#ffffff; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#22282ed5; --ink:#e6eadf; --card:#22282e; --pin:#EA4335; } }
-  body { margin:0; padding:16px; background:var(--bg); color:var(--ink); font:16px/1.4 Aldrich, sans-serif; }
+
+  :root { --bg:rgba(238, 240, 232, 0.75); --ink:#161616; --card:#fff; color-scheme: light dark; --shadow:#222; --tmblue: #0B3661; --tmyellow:#E7B52A; --tmwhite:#ffffff; --tmdarkblue:#0D1C2F; }
+  @media (prefers-color-scheme: dark) { :root { --bg:rgba(25, 25, 25, 0.75); --ink:#e6eadf; --card:#0D1C2F; } }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--ink); font:15px/1.4 Aldrich, sans-serif; }
   main { max-width:1200px; margin:auto; }
 
   h1 { font-size:2.0rem; font-weight:lighter; text-align:center; margin:0 0 12px; }
@@ -16,38 +17,46 @@
   #map > img { display:block; width:100%; height:auto; }
 
   .pin { position:absolute; width:24px; height:24px; padding:0; border:3px solid #B21511; border-radius:50% 50% 50% 0;
-         background:var(--pin); box-shadow:0 3px 3px #0008; cursor:pointer;
+         background:#EA4335; box-shadow:0 3px 3px var(--shadow); cursor:pointer;
          transform:translate(-50%,-120%) rotate(-45deg); }
   .pin:hover, .pin:focus-visible { z-index:2; outline:3px solid var(--tmyellow); }
   #tip { position:absolute; transform:translate(25px,-45px); background:var(--bg); padding:4px 10px;
-         border-radius:4px; box-shadow:0 2px 8px #0006; white-space:nowrap; pointer-events:none; z-index:3; color:var(--ink)}
-  dialog { padding:0; border:0; border-radius:12px; background:var(--card); color:var(--ink); max-width:min(92vw,1000px); }
-  dialog::backdrop { background:#000b; }
-  h1, #tip { text-shadow: -1px -1px 0 #222, 1px -1px 0 #222, -1px 1px 0 #222, 1px 2px 2px #222; }
+         box-shadow:0 2px 8px var(--shadow); white-space:nowrap; pointer-events:none; z-index:3; color:var(--ink);
+         text-shadow: -1px -1px 0 var(--shadow), 1px -1px 0 var(--shadow), -1px 1px 0 var(--shadow), 1px 2px 2px var(--shadow); }
 
+  dialog { padding:0; border-color:var(--tmyellow); border-width:2px;  background:var(--card); color:var(--ink); max-width:min(92vw,1000px); }
+  dialog::backdrop { background:#000b; }
 
   header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:8px 8px 8px 16px; }
   h2 { margin-left:10px; font-size:1.3rem; font-weight:bold; }
-  dialog { background:var(--tmblue); color:var(--tmyellow); }
+  dialog { background:#0D1C2F; color:var(--tmyellow); }
   header button { margin-right:10px; font-size:1.8rem; font-weight:bold; width:40px; height:40px; background:none; border:0; color:var(--tmwhite); cursor:pointer; }
   dialog img { display:block; max-width:100%; max-height:75vh; margin:auto; }
+
+  a:link { color:lightskyblue; }
+  a:visited { color:plum; }
+  a:hover { color:var(--tmyellow); text-decoration:none; }
+  a:active { color:var(--tmblue); text-decoration:none; }
 
 </style>
 </head>
 <body>
 <main>
-  <h1 id="title"></h1>
-  <div id="map"><img src="images/map.png" alt="Map"><div id="tip" hidden></div></div>
-</main>
 
+  <h1 id="title"></h1>
+  <p>Click on a pin for an in-game photo of the location</p>
+  <div id="map"><img src="images/map.png" alt="Map"><div id="tip" hidden></div></div>
+  <p>Made by gabe</p>
+  <p>All files available on GitHub: <a href="https://github.com/gabe4WD/Trailmakers-NTC-Containers">Trailmakers-NTC-Containers</a></p>
+
+</main>
 <dialog id="popup">
   <header><h2 id="name"></h2><button id="close" aria-label="Close">×</button></header>
-  <img id="photo" alt="">
+  <img id="photo">
 </dialog>
-
 <script src="pins.js"></script>
-
 <script>
+
 const $ = id => document.getElementById(id);
 $("title").textContent = document.title = TITLE;
 PINS.forEach(p => {
@@ -71,6 +80,7 @@ PINS.forEach(p => {
 });
 $("close").onclick = () => $("popup").close();
 $("popup").onclick = e => { if (e.target === $("popup")) $("popup").close(); };
+
 </script>
 </body>
 </html>
